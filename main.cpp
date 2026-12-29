@@ -36,20 +36,20 @@ int main() {
     LinkList L = NULL;
     int choice;
 
-    printf("===== Ñ§ÉúÑ¡ĞŞ¿Î¹ÜÀíÏµÍ³ =====\n");
+    printf("===== å­¦ç”Ÿé€‰ä¿®è¯¾ç®¡ç†ç³»ç»Ÿ =====\n");
     system("pause");
 
     while (1) {
         system("cls");
         showMenu();
-        printf("ÇëÊäÈë²Ù×÷ĞòºÅ£º");
+        printf("è¯·è¾“å…¥æ“ä½œåºå·ï¼š");
         scanf("%d", &choice);
         clearInput();
 
         switch (choice) {
             case 1:
                 readFileToList(&L);
-                printf("¶ÁÈ¡³É¹¦£¡");
+                printf("è¯»å–æˆåŠŸï¼");
                 break;
             case 2:
                 inputStudents(&L);
@@ -75,28 +75,28 @@ int main() {
             case 0:
                 writeListToFile(L);
                 freeList(&L);
-                printf("Êı¾İÒÑ±£´æ£¬ÏµÍ³ÍË³ö£¡\n");
+                printf("æ•°æ®å·²ä¿å­˜ï¼Œç³»ç»Ÿé€€å‡ºï¼\n");
                 return 0;
             default:
-                printf("ÊäÈë´íÎó£¡");
+                printf("è¾“å…¥é”™è¯¯ï¼");
                 break;
         }
-        printf("\n°´»Ø³µ¼ü·µ»Ø²Ëµ¥...");
+        printf("\næŒ‰å›è½¦é”®è¿”å›èœå•...");
         getchar();
     }
 }
 
 void showMenu() {
-    printf("\n========= ¹¦ÄÜ²Ëµ¥ =========\n");
-    printf("1. ´ÓÎÄ¼ş¶ÁÈ¡Ñ§ÉúĞÅÏ¢\n");
-    printf("2. Â¼ÈëÑ§ÉúĞÅÏ¢\n");
-    printf("3. ä¯ÀÀËùÓĞÑ§Éú\n");
-    printf("4. ²éÕÒÑ§Éú\n");
-    printf("5. ĞŞ¸ÄÑ§ÉúĞÅÏ¢\n");
-    printf("6. Ôö¼ÓÑ§Éú\n");
-    printf("7. É¾³ıÑ§Éú\n");
-    printf("8. °´Ñ§ºÅÅÅĞò\n");
-    printf("0. ÍË³öÏµÍ³£¨×Ô¶¯±£´æ£©\n");
+    printf("\n========= åŠŸèƒ½èœå• =========\n");
+    printf("1. ä»æ–‡ä»¶è¯»å–å­¦ç”Ÿä¿¡æ¯\n");
+    printf("2. å½•å…¥å­¦ç”Ÿä¿¡æ¯\n");
+    printf("3. æµè§ˆæ‰€æœ‰å­¦ç”Ÿ\n");
+    printf("4. æŸ¥æ‰¾å­¦ç”Ÿ\n");
+    printf("5. ä¿®æ”¹å­¦ç”Ÿä¿¡æ¯\n");
+    printf("6. å¢åŠ å­¦ç”Ÿ\n");
+    printf("7. åˆ é™¤å­¦ç”Ÿ\n");
+    printf("8. æŒ‰å­¦å·æ’åº\n");
+    printf("0. é€€å‡ºç³»ç»Ÿï¼ˆè‡ªåŠ¨ä¿å­˜ï¼‰\n");
     printf("===========================\n");
 }
 
@@ -104,7 +104,7 @@ void readFileToList(LinkList *L) {
     freeList(L);
     FILE *fp = fopen(FILENAME, "r");
     if (!fp) {
-        printf("ÎÄ¼ş²»´æÔÚ£¡");
+        printf("æ–‡ä»¶ä¸å­˜åœ¨ï¼");
         return;
     }
     Student s;
@@ -124,31 +124,31 @@ void readFileToList(LinkList *L) {
     fclose(fp);
 }
 
-// ĞŞ¸´ºóµÄÂ¼Èë£º²»Çå¿Õ + ÄÜÕı³£×·¼Ó + ±£´æÓĞĞ§
+// ä¿®å¤åçš„å½•å…¥ï¼šä¸æ¸…ç©º + èƒ½æ­£å¸¸è¿½åŠ  + ä¿å­˜æœ‰æ•ˆ
 void inputStudents(LinkList *L) {
     int n, i, j;
     Node *tail;
 
-    // ÕÒµ½Á´±íÎ²²¿
+    // æ‰¾åˆ°é“¾è¡¨å°¾éƒ¨
     tail = *L;
     while (tail != NULL && tail->next != NULL) {
         tail = tail->next;
     }
 
-    printf("ÇëÊäÈëÂ¼ÈëÈËÊı£º");
+    printf("è¯·è¾“å…¥å½•å…¥äººæ•°ï¼š");
     scanf("%d", &n);
     clearInput();
 
     for (i = 0; i < n; i++) {
         Node *p = (Node *)malloc(sizeof(Node));
         p->next = NULL;
-        printf("\nµÚ%d¸öÑ§Éú\n", i + 1);
-        printf("Ñ§ºÅ£º");
+        printf("\nç¬¬%dä¸ªå­¦ç”Ÿ\n", i + 1);
+        printf("å­¦å·ï¼š");
         scanf("%d", &p->data.id);
         clearInput();
-        printf("ĞÕÃû£º");
+        printf("å§“åï¼š");
         gets(p->data.name);
-        printf("Ñ¡¿ÎÊı(0~2)£º");
+        printf("é€‰è¯¾æ•°(0~2)ï¼š");
         scanf("%d", &p->data.courseNum);
         clearInput();
 
@@ -156,7 +156,7 @@ void inputStudents(LinkList *L) {
         if (p->data.courseNum > 2) p->data.courseNum = 2;
 
         for (j = 0; j < p->data.courseNum; j++) {
-            printf("¿Î³Ì%d£º", j + 1);
+            printf("è¯¾ç¨‹%dï¼š", j + 1);
             gets(p->data.courses[j]);
         }
         if (*L == NULL)
@@ -165,23 +165,23 @@ void inputStudents(LinkList *L) {
             tail->next = p;
         tail = p;
     }
-    printf("Â¼ÈëÍê³É£¡");
+    printf("å½•å…¥å®Œæˆï¼");
 }
 
 void showStudents(LinkList L) {
     if (!L) {
-        printf("ÔİÎŞĞÅÏ¢£¡");
+        printf("æš‚æ— ä¿¡æ¯ï¼");
         return;
     }
     Node *p = L;
     int i = 1;
     printf("\n=====================================================================\n");
-    printf("ĞòºÅ   Ñ§ºÅ     ĞÕÃû      Ñ¡¿ÎÊı   ¿Î³Ì1           ¿Î³Ì2\n");
+    printf("åºå·   å­¦å·     å§“å      é€‰è¯¾æ•°   è¯¾ç¨‹1           è¯¾ç¨‹2\n");
     printf("=====================================================================\n");
     while (p) {
         printf("%-4d %-8d %-10s %-8d ", i++, p->data.id, p->data.name, p->data.courseNum);
-        printf("%-15s ", p->data.courseNum >= 1 ? p->data.courses[0] : "ÎŞ");
-        printf("%-15s ", p->data.courseNum >= 2 ? p->data.courses[1] : "ÎŞ");
+        printf("%-15s ", p->data.courseNum >= 1 ? p->data.courses[0] : "æ— ");
+        printf("%-15s ", p->data.courseNum >= 2 ? p->data.courses[1] : "æ— ");
         printf("\n");
         p = p->next;
     }	 		
@@ -189,58 +189,58 @@ void showStudents(LinkList L) {
 }
 
 void findStudent(LinkList L) {
-    if (!L) { printf("ÔİÎŞÊı¾İ£¡"); return; }
+    if (!L) { printf("æš‚æ— æ•°æ®ï¼"); return; }
     int id;
-    printf("ÊäÈëÑ§ºÅ£º");
+    printf("è¾“å…¥å­¦å·ï¼š");
     scanf("%d", &id);
     Node *p = L;
     while (p && p->data.id != id) p = p->next;
-    if (!p) printf("Î´ÕÒµ½£¡");
+    if (!p) printf("æœªæ‰¾åˆ°ï¼");
     else {
-        printf("\nÑ§ºÅ£º%d\nĞÕÃû£º%s\nÑ¡¿ÎÊı£º%d\n", p->data.id, p->data.name, p->data.courseNum);
+        printf("\nå­¦å·ï¼š%d\nå§“åï¼š%s\né€‰è¯¾æ•°ï¼š%d\n", p->data.id, p->data.name, p->data.courseNum);
         for (int i = 0; i < p->data.courseNum; i++)
-            printf("¿Î³Ì%d£º%s\n", i + 1, p->data.courses[i]);
+            printf("è¯¾ç¨‹%dï¼š%s\n", i + 1, p->data.courses[i]);
     }
 }
 
 void modifyStudent(LinkList L) {
-    if (!L) { printf("ÎŞÊı¾İ£¡"); return; }
+    if (!L) { printf("æ— æ•°æ®ï¼"); return; }
     int id;
-    printf("ÊäÈëÒªĞŞ¸ÄµÄÑ§ºÅ£º");
+    printf("è¾“å…¥è¦ä¿®æ”¹çš„å­¦å·ï¼š");
     scanf("%d", &id);
     clearInput();
     Node *p = L;
     while (p && p->data.id != id) p = p->next;
-    if (!p) { printf("Î´ÕÒµ½£¡"); return; }
-    printf("ĞÂĞÕÃû£º");
+    if (!p) { printf("æœªæ‰¾åˆ°ï¼"); return; }
+    printf("æ–°å§“åï¼š");
     gets(p->data.name);
-    printf("Ñ¡¿ÎÊı£º");
+    printf("é€‰è¯¾æ•°ï¼š");
     scanf("%d", &p->data.courseNum);
     clearInput();
     if (p->data.courseNum < 0) p->data.courseNum = 0;
     if (p->data.courseNum > 2) p->data.courseNum = 2;
     for (int i = 0; i < p->data.courseNum; i++) {
-        printf("¿Î³Ì%d£º", i + 1);
+        printf("è¯¾ç¨‹%dï¼š", i + 1);
         gets(p->data.courses[i]);
     }
-    printf("ĞŞ¸Ä³É¹¦£¡");
+    printf("ä¿®æ”¹æˆåŠŸï¼");
 }
 
 void addStudent(LinkList *L) {
     Node *p = (Node *)malloc(sizeof(Node));
     p->next = NULL;
-    printf("Ñ§ºÅ£º");
+    printf("å­¦å·ï¼š");
     scanf("%d", &p->data.id);
     clearInput();
-    printf("ĞÕÃû£º");
+    printf("å§“åï¼š");
     gets(p->data.name);
-    printf("Ñ¡¿ÎÊı£º");
+    printf("é€‰è¯¾æ•°ï¼š");
     scanf("%d", &p->data.courseNum);
     clearInput();
     if (p->data.courseNum < 0) p->data.courseNum = 0;
     if (p->data.courseNum > 2) p->data.courseNum = 2;
     for (int i = 0; i < p->data.courseNum; i++) {
-        printf("¿Î³Ì%d£º", i + 1);
+        printf("è¯¾ç¨‹%dï¼š", i + 1);
         gets(p->data.courses[i]);
     }
     if (!*L) *L = p;
@@ -249,16 +249,16 @@ void addStudent(LinkList *L) {
         while (tail->next) tail = tail->next;
         tail->next = p;
     }
-    printf("Ìí¼Ó³É¹¦£¡");
+    printf("æ·»åŠ æˆåŠŸï¼");
 }
-// É¾³ı
+// åˆ é™¤
 void deleteStudent(LinkList *L) {
     if (!*L) {
-        printf("ÎŞÊı¾İ£¡");
+        printf("æ— æ•°æ®ï¼");
         return;
     }
     int id;
-    printf("ÊäÈëÉ¾³ıÑ§ºÅ£º");
+    printf("è¾“å…¥åˆ é™¤å­¦å·ï¼š");
     scanf("%d", &id);
     clearInput();
     Node *pre = NULL, *cur = *L;
@@ -267,20 +267,20 @@ void deleteStudent(LinkList *L) {
         cur = cur->next;
     }
     if (!cur) {
-        printf("Î´ÕÒµ½¸ÃÑ§Éú£¡");
+        printf("æœªæ‰¾åˆ°è¯¥å­¦ç”Ÿï¼");
         return;
     }
     if (!pre) *L = cur->next;
     else pre->next = cur->next;
     free(cur);
 
-    // ÕâÀï¼ÓÉÏÌáÊ¾£¡
-    printf("É¾³ı³É¹¦£¡");
+    // è¿™é‡ŒåŠ ä¸Šæç¤ºï¼
+    printf("åˆ é™¤æˆåŠŸï¼");
 }
 
 void sortStudents(LinkList L) {
     int cnt = getStudentCount(L);
-    if (cnt <= 1) { printf("ÎŞĞèÅÅĞò£¡"); return; }
+    if (cnt <= 1) { printf("æ— éœ€æ’åºï¼"); return; }
     Student *arr = (Student *)malloc(cnt * sizeof(Student));
     Node *p = L;
     for (int i = 0; i < cnt; i++) {
@@ -302,7 +302,7 @@ void sortStudents(LinkList L) {
         p = p->next;
     }
     free(arr);
-    printf("ÅÅĞòÍê³É£¡");
+    printf("æ’åºå®Œæˆï¼");
 }
 
 void writeListToFile(LinkList L) {
